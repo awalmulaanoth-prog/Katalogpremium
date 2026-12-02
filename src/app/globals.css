@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 248 250 252;
+  --surface: 241 245 249;
+  --card: 255 255 255;
+  --foreground: 15 23 42;
+  --muted: 100 116 139;
+  --primary: 124 58 237;
+  --secondary: 79 70 229;
+  --accent: 8 145 178;
+  --destructive: 220 38 38;
+  --success: 22 163 74;
+  --border: rgba(15, 23, 42, 0.1);
+}
+
+.dark {
+  --background: 8 8 13;      /* #08080D */
+  --surface: 16 16 25;       /* #101019 */
+  --card: 20 20 32;          /* #141420 */
+  --foreground: 248 250 252; /* #F8FAFC */
+  --muted: 156 163 175;      /* #9CA3AF */
+  --primary: 139 92 246;     /* #8B5CF6 */
+  --secondary: 99 102 241;   /* #6366F1 */
+  --accent: 34 211 238;      /* #22D3EE */
+  --destructive: 248 113 113;
+  --success: 74 222 128;
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { color-scheme: light; }
+  html.dark { color-scheme: dark; }
+  body { @apply bg-background text-foreground font-sans antialiased; }
+  :focus-visible { @apply outline-none ring-2 ring-primary/70 ring-offset-2 ring-offset-background; }
+}
+
+@layer components {
+  .glass { @apply bg-card/70 backdrop-blur-xl border border-border; }
+  .gradient-border {
+    position: relative;
+    background: linear-gradient(rgb(var(--card)), rgb(var(--card))) padding-box,
+      linear-gradient(135deg, rgb(var(--primary) / 0.6), rgb(var(--accent) / 0.25)) border-box;
+    border: 1px solid transparent;
+  }
+  .skeleton { @apply relative overflow-hidden rounded-xl bg-surface; }
+  .skeleton::after {
+    content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.06), transparent);
+    animation: shimmer 1.6s infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@keyframes shimmer { 100% { transform: translateX(100%); } }
